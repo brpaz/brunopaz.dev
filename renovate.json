@@ -1,130 +1,27 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices",
-    "workarounds:typesNodeVersioning"
-  ],
-  "labels": [
-    "dependencies"
-  ],
-  "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": [
-      "security"
-    ],
-    "reviewers": [
-      "brpaz"
-    ]
-  },
-  "osvVulnerabilityAlerts": true,
+  "extends": ["github>brpaz/renovate-config:astro"],
   "packageRules": [
     {
-      "description": "GitHub Actions: pinned updates grouped and automerged on green CI",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest",
-        "pin",
-        "pinDigest"
-      ],
-      "groupName": "github actions",
-      "automerge": true
-    },
-    {
-      "description": "Dev tooling: non-major updates grouped and automerged on green CI",
-      "matchDepTypes": [
-        "devDependencies"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "groupName": "dev dependencies",
-      "automerge": true
-    },
-    {
-      "description": "Container images are reviewed manually and wait a week before a PR can merge",
-      "matchDatasources": [
-        "docker"
-      ],
-      "automerge": false,
-      "minimumReleaseAge": "7 days"
-    },
-    {
-      "description": "Docker Hub restarts a digest's age whenever a tag is re-pushed, which would keep digest updates pending",
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchUpdateTypes": [
-        "digest",
-        "pinDigest"
-      ],
-      "minimumReleaseAge": null
-    },
-    {
-      "description": "Majors need a human",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "reviewers": [
-        "brpaz"
-      ]
-    },
-    {
       "enabled": false,
-      "matchPackageNames": [
-        "/^@playwright//"
-      ]
+      "matchPackageNames": ["/^@playwright//"]
     },
     {
-      "matchDatasources": [
-        "npm"
-      ],
+      "matchDatasources": ["npm"],
       "minimumReleaseAge": "3 days"
     },
     {
-      "matchPackageNames": [
-        "pnpm"
-      ],
+      "matchPackageNames": ["pnpm"],
       "groupName": "pnpm",
       "automerge": true,
       "automergeType": "pr",
       "automergeStrategy": "squash"
     },
     {
-      "matchDepTypes": [
-        "devDependencies"
-      ],
+      "matchDepTypes": ["devDependencies"],
       "automerge": true,
       "automergeType": "pr",
       "automergeStrategy": "squash"
-    },
-    {
-      "description": "typescript-eslint and the current tsconfig setups do not support TypeScript 7 yet; hold major until they do",
-      "matchPackageNames": [
-        "typescript"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "enabled": false
     }
-  ],
-  "lockFileMaintenance": {
-    "minimumReleaseAge": null,
-    "enabled": true,
-    "schedule": [
-      "before 5am on the first day of the month"
-    ],
-    "automerge": true
-  },
-  "prConcurrentLimit": 5,
-  "schedule": [
-    "before 6am on monday"
   ]
 }
