@@ -46,7 +46,7 @@
     "@types/markdown-it": "14.2.0",
     "@types/node": "26.6.12",
     "@typescript-eslint/parser": "8.79.0",
-    "astro": "7.5.3",
+    "astro": "7.5.5",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-jsx-a11y": "6.10.2",
